@@ -1,0 +1,46 @@
+<p>product works!</p>
+<h3>Product CRUD App</h3>
+<div>
+    <lable>Enter Id:</lable>
+</div>
+<div>
+    <lable>Enter Name</lable>
+    <input type="text" name="" id="">
+</div>
+<div>
+    <lable>Enter Price</lable>
+    <input type="text" name="" id="">
+</div>
+<div>
+<input type="text" [(ngModel)]="pname">
+</div>
+<div>
+    <input type="button" (click)="saveproduct()" value="save product">
+</div>
+<hr>
+@if(productlist.length==0){
+    <div>
+        No Product Available
+    </div>
+}
+@else{
+    <div>
+        <table border="1" width="50%">
+            <tr>
+                <th>Product Id</th>
+                <th>Product Name</th>
+                <th>Product Price</th>
+            </tr>
+            @for(i of productlist;track i.id){
+                <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.name}}</td>
+                    <td>{{i.price}}</td>
+                    <td><button type="button">edit</button></td>
+                    <td><button type="button">delete</button></td>
+
+                </tr>
+            }
+            </table>
+    </div>
+}
